@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Font showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Instrument+Serif:ital@0;1&family=Jersey+25&family=Platypi:ital,wght@0,300..800;1,300..800&family=Unbounded:wght@200..900&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="showcase.css" />
+  </head>
+  <body>
+    <div class="upload-font-fixed" aria-label="Upload fonts">
+      <input
+        type="file"
+        id="fontUpload"
+        accept=".otf,.ttf,.woff,.woff2,font/otf,font/ttf,font/woff,font/woff2"
+        multiple
+        hidden
+      />
+      <button type="button" id="fontUploadBtn" class="btn-upload-font">
+        Upload new font
+      </button>
+    </div>
+    <div class="site-content">
+    <header class="header">
+      <h1>Font showcase</h1>
+      <p class="hint">
+        Each card has two dropdowns side by side: <strong>Headline weight</strong> (upright cuts) and
+        <strong>Subtitle weight</strong> (includes italics when present). Defaults: heaviest headline, regular
+        roman for subtitle when available. Serve this folder over HTTP (see below).
+      </p>
+    </header>
+
+    <section class="controls">
+      <div class="field-block">
+        <label class="label" for="sample">
+          ① Headline
+          <span class="label-note">Enter first. Line breaks are kept; lines stack centered on each card.</span>
+        </label>
+        <textarea id="sample" rows="2" spellcheck="false">KUKU LABS</textarea>
+      </div>
+      <div class="field-block">
+        <label class="label" for="subtitle">
+          ② Subtitle
+          <span class="label-note">Enter second. Shown below the headline in regular weight when available.</span>
+        </label>
+        <input
+          type="text"
+          id="subtitle"
+          class="input-single"
+          spellcheck="false"
+          placeholder="e.g. Raise a Pet together"
+          value="Raise a Pet together"
+          autocomplete="off"
+        />
+      </div>
+      <div class="toolbar toolbar--sliders">
+        <div class="slider-row">
+          <label class="size-label" for="size">Headline size <span id="sizeVal">50</span>px</label>
+          <input type="range" id="size" min="12" max="96" value="50" />
+        </div>
+        <div class="slider-row">
+          <label class="size-label" for="subtitleScale"
+            >Subtitle scale <span id="subtitleScaleVal">82</span>%</label
+          >
+          <input type="range" id="subtitleScale" min="40" max="140" value="82" />
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" id="tabs" aria-label="Font groups"></nav>
+    <main class="panels" id="panels"></main>
+
+    <footer class="footer">
+      <p>
+        If fonts do not load, run from the project root:
+        <code>npx --yes serve .</code>
+        then open the URL shown in the terminal (file:// can block some assets).
+      </p>
+    </footer>
+    </div>
+
+    <div
+      id="applyModal"
+      class="apply-modal"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="applyModalFamily"
+    >
+      <div class="apply-modal__backdrop" data-apply-close aria-hidden="true"></div>
+      <button type="button" class="apply-modal__close" data-apply-close aria-label="Close">×</button>
+      <div class="apply-modal__inner">
+        <p class="apply-modal__family" id="applyModalFamily"></p>
+        <div class="apply-modal__main" id="applyModalMain"></div>
+        <div class="apply-modal__sub" id="applyModalSub"></div>
+      </div>
+    </div>
+
+    <script src="manifest.js"></script>
+    <script src="pinned-fonts.js"></script>
+    <script src="showcase.js"></script>
+  </body>
+</html>
